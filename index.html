@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Entry & Data Cleaning | Premium Services</title>
+<meta name="description" content="Affordable professional data entry, Excel formatting, PDF conversion and data cleaning services.">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial,sans-serif;
+  background:#090909;
+  color:#fff;
+  line-height:1.6;
+}
+
+:root {
+  --gold:#d6ad55;
+  --gold2:#f5d78e;
+  --dark:#090909;
+  --card:#171717;
+  --muted:#aaa;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#101010;
+  border-bottom:1px solid #554321;
+  padding:17px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  color:var(--gold);
+  font-size:19px;
+  font-weight:bold;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+}
+
+nav a:hover { color:var(--gold); }
+
+.hero {
+  min-height:570px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:60px 20px;
+  background:
+  radial-gradient(ellipse at center,#30230e,#090909 70%);
+}
+
+.tag {
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:7px 17px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-size:clamp(35px,6vw,65px);
+  line-height:1.2;
+}
+
+.gold { color:var(--gold); }
+
+.hero p {
+  max-width:650px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+.btn {
+  display:inline-block;
+  background:linear-gradient(135deg,#f5d78e,#b58a37);
+  color:#111;
+  padding:13px 25px;
+  border:0;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:22px;
+  transition:.3s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 5px 20px #d6ad5555;
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  margin-left:10px;
+}
+
+section {
+  padding:75px 7%;
+  text-align:center;
+}
+
+.section-label {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+.section-title {
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:35px;
+}
+
+.services,.pricing,.features {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid #333;
+  padding:27px 20px;
+  border-radius:9px;
+  transition:.3s;
+}
+
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-5px);
+}
+
+.icon {
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.card h3 {
+  color:var(--gold2);
+  margin-bottom:10px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.about,.why,.faq-section {
+  background:#111;
+}
+
+.about-content {
+  max-width:800px;
+  margin:auto;
+  color:var(--muted);
+}
+
+.price {
+  font-size:30px;
+  color:var(--gold);
+  font-weight:bold;
+  margin:17px 0;
+}
+
+.price small {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.price-card ul {
+  list-style:none;
+  color:#ccc;
+  font-size:14px;
+  line-height:2.3;
+}
+
+.featured {
+  border-color:var(--gold);
+  background:#241d11;
+}
+
+.popular {
+  background:var(--gold);
+  color:#111;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:10px;
+  display:inline-block;
+  margin-bottom:12px;
+}
+
+.calculator {
+  max-width:600px;
+  margin:auto;
+  padding:30px;
+  border:1px solid #69532c;
+  background:#151515;
+  border-radius:10px;
+}
+
+.calculator select,
+.calculator input,
+.contact-box input,
+.contact-box select,
+.contact-box textarea {
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  background:#090909;
+  color:white;
+  border:1px solid #444;
+  border-radius:5px;
+  font-size:14px;
+}
+
+.estimate {
+  color:var(--gold);
+  font-size:27px;
+  margin-top:20px;
+  font-weight:bold;
+}
+
+.note {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:10px;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:18px;
+}
+
+.step {
+  padding:22px;
+  border:1px solid #333;
+  border-radius:8px;
+}
+
+.step span {
+  font-size:27px;
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.faq {
+  max-width:750px;
+  margin:auto;
+  text-align:left;
+}
+
+details {
+  background:#191919;
+  padding:18px;
+  margin:12px 0;
+  border:1px solid #333;
+  border-radius:6px;
+}
+
+summary {
+  color:var(--gold2);
+  cursor:pointer;
+  font-weight:bold;
+}
+
+details p {
+  color:var(--muted);
+  padding-top:12px;
+  font-size:14px;
+}
+
+.contact-box {
+  max-width:600px;
+  margin:auto;
+  padding:30px;
+  background:#171717;
+  border:1px solid #5c4825;
+  border-radius:10px;
+  text-align:left;
+}
+
+.contact-box label {
+  font-size:13px;
+  color:var(--gold2);
+}
+
+.contact-box textarea {
+  height:110px;
+  resize:vertical;
+}
+
+.file-info {
+  font-size:12px;
+  color:var(--gold);
+  margin-top:8px;
+}
+
+footer {
+  background:#050505;
+  text-align:center;
+  padding:35px 15px;
+  border-top:1px solid #514020;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer h2 {
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction:column;
+    gap:15px;
+  }
+  nav {
+    justify-content:center;
+    gap:12px;
+  }
+  .hero { min-height:480px; }
+  section { padding:55px 5%; }
+  .section-title { font-size:26px; }
+  .btn-outline { margin-left:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">DATA ENTRY & DATA CLEANING</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+  <div class="tag">PREMIUM DATA SOLUTIONS</div>
+
+  <h1>
+    Your Data, Our Expertise<br>
+    <span class="gold">Quality at Affordable Prices</span>
+  </h1>
+
+  <p>
+    Professional Data Entry, Data Cleaning,
+    Excel Formatting and PDF Conversion Services.
+    We help make your data clean and organized.
+  </p>
+
+  <a href="#services" class="btn">Explore Our Services</a>
+  <a href="#contact" class="btn btn-outline">Contact Us</a>
+
+</div>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+  <div class="section-label">WHAT WE DO</div>
+  <h2 class="section-title">Our Services</h2>
+  <p class="subtitle">Professional solutions for your business data.</p>
+
+  <div class="services">
+
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Data Entry</h3>
+      <p>Excel, Google Sheets and document data entry.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧹</div>
+      <h3>Data Cleaning</h3>
+      <p>Duplicate removal, error correction and data organization.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📄</div>
+      <h3>PDF to Excel</h3>
+      <p>Convert PDF tables into organized spreadsheets.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>Copy Paste</h3>
+      <p>Copy paste work and online information collection.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📈</div>
+      <h3>Excel Formatting</h3>
+      <p>Professional spreadsheet formatting and sorting.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h3>Data Verification</h3>
+      <p>Identify missing information and incorrect records.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <div class="section-label">ABOUT US</div>
+  <h2 class="section-title">Who We Are</h2>
+
+  <div class="about-content">
+    <p>
+      Welcome to Data Entry & Data Cleaning.
+      We provide professional data management
+      services for individuals, startups and businesses.
+      <br><br>
+      Our mission is to deliver organized data,
+      quality-focused work and affordable solutions.
+      <br><br>
+      We believe every business deserves reliable
+      data services without unnecessary expenses.
+    </p>
+  </div>
+
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing">
+
+  <div class="section-label">AFFORDABLE PACKAGES</div>
+  <h2 class="section-title">Our Pricing</h2>
+  <p class="subtitle">Starting prices. Final quotation depends on the project.</p>
+
+  <div class="pricing">
+
+    <div class="card price-card">
+      <h3>Basic</h3>
+      <div class="price">₹99 <small>starting</small></div>
+      <ul>
+        <li>✓ Basic Data Entry</li>
+        <li>✓ Simple Excel Work</li>
+        <li>✓ Small Projects</li>
+        <li>✓ Quality Review</li>
+      </ul>
+      <a href="#contact" class="btn">Choose Plan</a>
+    </div>
+
+    <div class="card price-card featured">
+      <div class="popular">POPULAR PACKAGE</div>
+      <h3>Standard</h3>
+      <div class="price">₹299 <small>starting</small></div>
+      <ul>
+        <li>✓ Data Cleaning</li>
+        <li>✓ PDF to Excel</li>
+        <li>✓ Excel Formatting</li>
+        <li>✓ Quality Review</li>
+      </ul>
+      <a href="#contact" class="btn">Choose Plan</a>
+    </div>
+
+    <div class="card price-card">
+      <h3>Premium</h3>
+      <div class="price">Custom</div>
+      <ul>
+        <li>✓ Large Projects</li>
+        <li>✓ Advanced Cleaning</li>
+        <li>✓ Custom Requirements</li>
+        <li>✓ Custom Quotation</li>
+      </ul>
+      <a href="#contact" class="btn">Get Quote</a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PRICE CALCULATOR -->
+
+<section class="why">
+
+  <div class="section-label">QUICK ESTIMATE</div>
+  <h2 class="section-title">Project Price Calculator</h2>
+  <p class="subtitle">Get an indicative starting estimate.</p>
+
+  <div class="calculator">
+
+    <label>Select Your Service</label>
+
+    <select id="calcService">
+      <option value="10">Data Entry - ₹10 per unit</option>
+      <option value="15">Data Cleaning - ₹15 per unit</option>
+      <option value="12">PDF to Excel - ₹12 per unit</option>
+      <option value="8">Excel Formatting - ₹8 per unit</option>
+    </select>
+
+    <label>Enter Number of Units</label>
+
+    <input type="number" id="quantity"
+    min="1" max="100000" value="10">
+
+    <button class="btn" type="button"
+    onclick="calculatePrice()">Calculate Price</button>
+
+    <div class="estimate" id="result">₹100</div>
+
+    <p class="note">
+      Demo rates only. Final pricing will be confirmed
+      after reviewing the actual project.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section>
+
+  <div class="section-label">OUR PROMISE</div>
+  <h2 class="section-title">Why Choose Us?</h2>
+
+  <div class="features">
+
+    <div class="card">
+      <div class="icon">💰</div>
+      <h3>Affordable Rates</h3>
+      <p>Budget-conscious project pricing.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>Quality Focus</h3>
+      <p>Attention to detail in every project.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⏰</div>
+      <h3>Timely Delivery</h3>
+      <p>Clear delivery timelines.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Data Privacy</h3>
+      <p>Responsible handling of customer data.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- WORK PROCESS -->
+
+<section class="about">
+
+  <div class="section-label">OUR WORK PROCESS</div>
+  <h2 class="section-title">How It Works</h2>
+
+  <div class="steps">
+
+    <div class="step">
+      <span>01</span>
+      <h3>Contact</h3>
+      <p>Tell us about your work.</p>
+    </div>
+
+    <div class="step">
+      <span>02</span>
+      <h3>Quotation</h3>
+      <p>Get your project estimate.</p>
+    </div>
+
+    <div class="step">
+      <span>03</span>
+      <h3>Processing</h3>
+      <p>We work on your project.</p>
+    </div>
+
+    <div class="step">
+      <span>04</span>
+      <h3>Delivery</h3>
+      <p>Receive the completed work.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+  <div class="section-label">HELP CENTER</div>
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <div class="faq">
+
+    <details>
+      <summary>What services do you provide?</summary>
+      <p>Data entry, data cleaning, PDF to Excel,
+      Excel formatting and copy paste services.</p>
+    </details>
+
+    <details>
+      <summary>How can I get a price quote?</summary>
+      <p>Send your project details using our contact form.
+      We will discuss the price with you.</p>
+    </details>
+
+    <details>
+      <summary>Can I send my Excel or PDF file?</summary>
+      <p>You can select a file in the enquiry form.
+      A proper secure file-upload system will be needed
+      to transfer the file to us.</p>
+    </details>
+
+    <details>
+      <summary>Do you accept large projects?</summary>
+      <p>Yes, you can contact us to discuss
+      your project requirements and scope.</p>
+    </details>
+
+  </div>
+
+</section>
+
+<!-- CONTACT FORM -->
+
+<section id="contact">
+
+  <div class="section-label">GET IN TOUCH</div>
+  <h2 class="section-title">Start Your Project</h2>
+  <p class="subtitle">Send us your enquiry today.</p>
+
+  <div class="contact-box">
+
+    <form id="contactForm">
+
+      <label>Your Name</label>
+      <input type="text" id="name"
+      placeholder="Enter your name" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email"
+      placeholder="Enter your email" required>
+
+      <label>Select Service</label>
+      <select id="service" required>
+        <option value="">Choose a service</option>
+        <option>Data Entry</option>
+        <option>Data Cleaning</option>
+        <option>PDF to Excel</option>
+        <option>Copy Paste</option>
+        <option>Excel Formatting</option>
+        <option>Data Verification</option>
+        <option>Other</option>
+      </select>
+
+      <label>Project Details</label>
+      <textarea id="message"
+      placeholder="Describe your project..."
+      required></textarea>
+
+      <label>Select Project File (Optional)</label>
+      <input type="file" id="projectFile"
+      accept=".xlsx,.xls,.csv,.pdf,.doc,.docx">
+
+      <div class="file-info" id="fileInfo">
+        No file selected.
+      </div>
+
+      <button class="btn" type="submit">
+        Send Enquiry on WhatsApp
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <h2>DATA ENTRY & DATA CLEANING</h2>
+
+  <p>Premium Data Solutions at Affordable Prices</p>
+  <p>Accuracy | Quality | Reliability</p>
+
+  <p style="margin-top:15px">
+    © 2026 Data Entry & Data Cleaning.
+    All Rights Reserved.
+  </p>
+
+</footer>
+
+<script>
+
+// ADD YOUR WHATSAPP NUMBER HERE
+// Example: 919876543210
+
+const whatsappNumber = "91 6392835842";
+
+// PRICE CALCULATOR
+
+function calculatePrice() {
+
+  const rate = Number(
+    document.getElementById("calcService").value
+  );
+
+  const quantity = Number(
+    document.getElementById("quantity").value
+  );
+
+  if (!Number.isInteger(quantity) ||
+      quantity < 1 || quantity > 100000) {
+
+    document.getElementById("result").textContent =
+      "Enter a valid quantity";
+
+    return;
+  }
+
+  const total = rate * quantity;
+
+  document.getElementById("result").textContent =
+    "₹" + total.toLocaleString("en-IN");
+
+}
+
+// FILE NAME DISPLAY
+
+document.getElementById("projectFile")
+.addEventListener("change", function() {
+
+  const file = this.files[0];
+
+  document.getElementById("fileInfo").textContent =
+    file ? "Selected: " + file.name :
+    "No file selected.";
+
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+  const file = document.getElementById("projectFile").files[0];
+
+  if (whatsappNumber === "91XXXXXXXXXX") {
+
+    alert("Please add your WhatsApp number in the code first.");
+    return;
+
+  }
+
+  let enquiry =
+    "NEW PROJECT ENQUIRY\n\n" +
+    "Name: " + name + "\n" +
+    "Email: " + email + "\n" +
+    "Service: " + service + "\n" +
+    "Details: " + message;
+
+  if (file) {
+    enquiry += "\nSelected File: " + file.name;
+    enquiry += "\nPlease contact me regarding file transfer.";
+  }
+
+  const url =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(enquiry);
+
+  window.location.href = url;
+
+});
+
+</script>
+
+</body>
+</html>
